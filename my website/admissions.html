@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admissions - Al Mannan Islamic Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f1ee;
+      color: #222222;
+      min-height: 100vh;
+    }
+
+    /* Header & Navbar (Our Teachers के बिना) */
+    header {
+      background-color: #1c0505;
+      border-bottom: 2px solid #e59a24;
+      padding: 14px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid #e59a24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #2b0909;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      color: #e59a24;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      color: #d8cfc8;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #f3ece6;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #e59a24;
+      border-bottom-color: #e59a24;
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background-color: #1c0505;
+      color: #ffffff;
+      text-align: center;
+      padding: 36px 20px;
+      border-bottom: 2px solid #e59a24;
+    }
+
+    .page-banner h1 {
+      color: #e59a24;
+      font-size: 28px;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .page-banner p {
+      color: #e5ddd5;
+      font-size: 14px;
+    }
+
+    /* Main Container */
+    .admissions-container {
+      max-width: 1160px;
+      margin: 38px auto 20px;
+      padding: 0 20px;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+      align-items: stretch;
+    }
+
+    .info-card {
+      background-color: #ffffff;
+      border: 1.5px solid #e59a24;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .info-card h2 {
+      color: #e59a24;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .card-subtitle {
+      color: #555555;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f0d9b5;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+    }
+
+    .info-card li {
+      color: #2c2c2c;
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    /* Unique Procedure Steps */
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .step-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #1c0505;
+      color: #e59a24;
+      border: 1.5px solid #e59a24;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content h3 {
+      color: #1c0505;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      color: #3a3a3a;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* Online Admission Form */
+    .form-card {
+      background-color: #ffffff;
+      border: 1.5px solid #e59a24;
+      border-radius: 10px;
+      padding: 28px 26px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-card h2 {
+      color: #e59a24;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .form-intro {
+      color: #555555;
+      font-size: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0d9b5;
+    }
+
+    .form-section-title {
+      color: #1c0505;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 18px 0 14px;
+      padding-left: 10px;
+      border-left: 4px solid #e59a24;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: #222222;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #d4c7b8;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #222222;
+      background-color: #fcfbfa;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #e59a24;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(229, 154, 36, 0.16);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .submit-wrap {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .submit-btn {
+      background-color: #1c0505;
+      color: #e59a24;
+      border: 2px solid #e59a24;
+      padding: 12px 36px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #e59a24;
+      color: #ffffff;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      background-color: #fdf7ec;
+      border: 1.5px solid #e59a24;
+      color: #1c0505;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* सबसे नीचे बीचों-बीच Back to Home बटन */
+    .back-btn-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 44px auto 36px;
+      text-align: center;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 12px 34px;
+      background-color: #ffffff;
+      color: #e59a24;
+      border: 2px solid #e59a24;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #e59a24;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="home.html" class="brand-box">
+      <div class="brand-logo">
+        <img src="logo.jpeg" alt="Al Mannan Islamic Academy Logo" />
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">AL MANNAN</span>
+        <span class="brand-sub">ISLAMIC ACADEMY</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="courses.html">Courses</a>
+      <a href="curriculum.html">Our Curriculum</a>
+      <a href="learning.html">Learning System</a>
+      <a href="admissions.html" class="active">Admissions</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <h1>Admissions</h1>
+    <p>Al-Mannan Islamic Academy mein dakhile ki mukammal rehnumai aur online form</p>
+  </section>
+
+  <main class="admissions-container">
+    <div class="top-grid">
+      <!-- Dakhile ke Sharaait -->
+      <div class="info-card">
+        <h2>DAKHILE KE SHARAAIT</h2>
+        <p class="card-subtitle">Admission Eligibility &amp; Requirements — Al Mannan Islamic Academy mein dakhile ke liye chand zaroori sharaait darj-e-zail hain:</p>
+        <ul>
+          <li>Academy mein sirf ladkiyan aur khawateen dakhila le sakti hain.</li>
+          <li>Dakhile ke liye koi age limit muqarrar nahi hai.</li>
+          <li>Deeni Taleem hasil karne mein dilchaspi aur shauq rakhti hon.</li>
+          <li>Online classes ke liye smartphone ka hona zaroori hai.</li>
+          <li>Internet connection ki munasib sahulat honi chahiye.</li>
+          <li>Classes ke muqarrara auqaat ki pabandi kar sakti hon.</li>
+          <li>Taleem mein baqaidgi aur sanjeedgi ikhtiyar karne ka jazba rakhti hon.</li>
+        </ul>
+      </div>
+
+      <!-- Dakhile ka Tareeqa -->
+      <div class="info-card">
+        <h2>DAKHILE KA TAREEQA</h2>
+        <p class="card-subtitle">Admission Procedure</p>
+
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Apna Course Chuniye</h3>
+            <p>Apni dilchaspi aur zaroorat ke mutabiq pasandeeda Deeni course ka intikhab karein.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Admission Form Bharien</h3>
+            <p>Website par maujood online admission form mein apni tamam zaroori maloomat durust darj karein.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Maloomat ki Jaanch</h3>
+            <p>Academy ki taraf se aapke form aur di gayi maloomat ki jaanch ki jayegi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Online Admission Form -->
+    <section class="form-card">
+      <h2>ONLINE ADMISSION FORM</h2>
+      <p class="form-intro">Barah-e-karam tamam maloomat durust darj karein.</p>
+
+      <form id="admissionForm">
+        <div class="form-section-title">01. Zaati Maloomat (Personal Information)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="studentName">Student ka Poora Naam *</label>
+            <input type="text" id="studentName" name="studentName" required placeholder="Poora naam likhein" />
+          </div>
+
+          <div class="form-group">
+            <label for="fatherName">Walid ka Naam *</label>
+            <input type="text" id="fatherName" name="fatherName" required placeholder="Walid ka naam likhein" />
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date of Birth *</label>
+            <input type="date" id="dob" name="dob" required />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Mobile Number *</label>
+            <input type="tel" id="mobile" name="mobile" required placeholder="10-digit mobile number" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="address">Mukammal Pata *</label>
+            <textarea id="address" name="address" required placeholder="Apna mukammal pata likhein"></textarea>
+          </div>
+        </div>
+
+        <div class="form-section-title">02. Taleemi Maloomat (Educational Information)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="course">Pasandeeda Course *</label>
+            <select id="course" name="course" required>
+              <option value="" disabled selected>Course chuniye</option>
+              <option value="Aalimiyat">Aalimiyat</option>
+              <option value="Tajweed & Nazirah">Tajweed &amp; Nazirah</option>
+              <option value="Tafseer-ul-Quran">Tafseer-ul-Quran</option>
+              <option value="Hifz-ul-Quran">Hifz-ul-Quran</option>
+              <option value="Arabic Grammar">Arabic Grammar</option>
+              <option value="Lisan-ul-Quran">Lisan-ul-Quran</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="qualification">Aapki Aakhri Taleemi Qualification *</label>
+            <input type="text" id="qualification" name="qualification" required placeholder="Maslan: Matric / Inter / Graduate" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="extraInfo">Mazeed maloomat</label>
+            <textarea id="extraInfo" name="extraInfo" placeholder="Agar koi khaas baat ya maloomat share karni ho (ikhtiyari)"></textarea>
+          </div>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" class="submit-btn">Submit Admission Form</button>
+        </div>
+
+        <div id="formSuccess" class="form-success">
+          Shukriya! Aapki details WhatsApp par bhejne ke liye taiyar ho gayi hain.
+        </div>
+      </form>
+    </section>
+
+    <!-- सबसे नीचे बीचों-बीच Back to Home बटन -->
+    <div class="back-btn-container">
+      <a href="home.html" class="back-btn">Back to Home</a>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('admissionForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const studentName = document.getElementById('studentName').value.trim();
+      const fatherName = document.getElementById('fatherName').value.trim();
+      const dob = document.getElementById('dob').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const course = document.getElementById('course').value;
+      const qualification = document.getElementById('qualification').value.trim();
+      const extraInfo = document.getElementById('extraInfo').value.trim() || 'Nahi';
+
+      const message =
+        `*Nayi Admission Request - Al-Mannan Islamic Academy*\n\n` +
+        `*Student ka Naam:* ${studentName}\n` +
+        `*Walid ka Naam:* ${fatherName}\n` +
+        `*Date of Birth:* ${dob}\n` +
+        `*Mobile Number:* ${mobile}\n` +
+        `*Mukammal Pata:* ${address}\n` +
+        `*Pasandeeda Course:* ${course}\n` +
+        `*Aakhri Qualification:* ${qualification}\n` +
+        `*Mazeed Maloomat:* ${extraInfo}`;
+
+      const whatsappNumber = '917702870614';
+      const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+      document.getElementById('formSuccess').style.display = 'block';
+      window.open(whatsappURL, '_blank');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
