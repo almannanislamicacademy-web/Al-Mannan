@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - Al Mannan Islamic Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f9f5f5;
+      color: #f3f4f6;
+      min-height: 100vh;
+    }
+
+    /* Navbar (Same style as home.html) */
+    header {
+      background-color: #200202;
+      border-bottom: 2px solid #e59a24;
+      padding: 14px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid #e59a24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #2b0909;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #e59a24;
+      border-bottom: 2px solid #e59a24;
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background: linear-gradient(135deg, #220104 0%, #1a1410 100%);
+      text-align: center;
+      padding: 50px 20px;
+      border-bottom: 1px solid rgba(229, 154, 36, 0.25);
+    }
+
+    .page-banner h1 {
+      color: #f59e0b;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .page-banner p {
+      color: #e2e8f0;
+      font-size: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* 3 Boxes Section */
+    .about-container {
+      max-width: 1180px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .about-card {
+      background-color: #f4f6f8;
+      border: 1px solid rgba(229, 154, 36, 0.3);
+      border-top: 4px solid #c27b0a;
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      border-color: #e59a24;
+    }
+
+    .about-card h2 {
+      color: #c27b0a;
+      font-size: 1.35rem;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(194, 123, 10, 0.22);
+    }
+
+    .about-card p {
+      color: #111827;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .about-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .about-list li {
+      color: #111827;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 11px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .about-list li::before {
+      content: "•";
+      color: #e59a24;
+      font-weight: bold;
+      font-size: 1.25rem;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    .back-btn-container {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 40px auto 30px;
+      text-align: center;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background-color: #ffffff;
+      color: #e59a24;
+      border: 2px solid #e59a24;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #e59a24;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <a href="home.html" class="brand">
+      <div class="brand-logo">
+        <img src="logo.jpeg" alt="Al Mannan Islamic Academy Logo" />
+      </div>
+      <div>
+        <div class="brand-title">AL MANNAN</div>
+        <div class="brand-sub">ISLAMIC ACADEMY</div>
+      </div>
+    </a>
+
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html" class="active">About Us</a>
+      <a href="courses.html">Courses</a>
+      <a href="curriculum.html">Our Curriculum</a>
+      <a href="learning.html">Learning System</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Top Banner -->
+  <section class="page-banner">
+    <h1>ABOUT AL MANNAN ISLAMIC ACADEMY</h1>
+    <p>Hamara Taaruf, Idare ka Maqsad aur Qosoosiat</p>
+  </section>
+
+  <!-- 3 Boxes Section -->
+  <main class="about-container">
+    <div class="about-grid">
+
+      <!-- Box 1: Idare ka Taruf -->
+      <div class="about-card">
+        <h2>Idare ka Taruf</h2>
+        <p>
+          Al-Mannan Islamic Academy ek online Islami taleemi idara hai, jahan Deen-e-Islam ki taleem ko nihayat ahmiyat di jati hai. Hamara idara Qur'an-o-Sunnat ki bunyaad par Islami uloom ko ek munazzam aur asaan andaaz mein pesh karne ka platform hai. Yahan ilm hasil karne walon ko Deen ke mukhtalif shobon se waqif hone aur unhein samajhne ka mauqa faraham kiya jata hai.
+        </p>
+      </div>
+
+      <!-- Box 2: Idare ka Maqsad -->
+      <div class="about-card">
+        <h2>Idare ka Maqsad</h2>
+        <p>
+          Hamare idare ka bunyadi maqsad Qur'an aur Sahih Sunnat ki sahih taleemat ko aam karna, Deen ki gehri samajh paida karna aur Islami zindagi ke har pehlu mein sahih rehnumai faraham karna hai. Hum chahte hain ke har talib-e-ilm apne Deen ko daleel ke saath samjhe, haq aur batil mein farq kar sake aur hasil kiye hue ilm ko apni rozmarrah zindagi mein apnaye.
+        </p>
+      </div>
+
+      <!-- Box 3: Qosoosiat -->
+      <div class="about-card">
+        <h2>Qosoosiat</h2>
+        <ul class="about-list">
+          <li>Qur'an aur Sahih Sunnat ki roshni mein taleem.</li>
+          <li>Asaan aur munazzam teaching method.</li>
+          <li>Tajweed ke saath Qur'an seekhne ka mauqa.</li>
+          <li>Hadith, Tafseer, Aqeedah aur Fiqh ki taleem.</li>
+          <li>Online classes ke zariye ghar baithe seekhne ki sahulat.</li>
+          <li>Sawalat aur jawabat ke zariye behtar samajh paida karna.</li>
+        </ul>
+      </div>
+
+      <div class="back-btn-container">
+        <a href="home.html" class="back-btn">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Available Courses - Al Mannan Islamic Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #ebedf2;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    /* Header / Navbar */
+    header {
+      background-color: #200202;
+      border-bottom: 2px solid #e09119;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid #e09119;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #2b0909;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      color: #d1d5db;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #f3f4f6;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #f59e0b;
+      border-bottom: 2px solid #f59e0b;
+    }
+
+    /* Warm Brown Hero Banner */
+    .page-banner {
+      background: linear-gradient(180deg, #220202 0%, #1c0f08 100%);
+      text-align: center;
+      padding: 58px 20px;
+    }
+
+    .page-banner h1 {
+      color: #f59e0b;
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .page-banner p {
+      color: #f3f4f6;
+      font-size: 1.02rem;
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Outer Dark Area & Light Cream Container */
+    .outer-wrapper {
+      padding: 28px 24px 50px;
+    }
+
+    .light-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      background-color: #f4f2ee;
+      border-radius: 14px;
+      padding: 36px;
+    }
+
+    /* 3-Column Grid */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Clean White Boxes */
+    .course-card {
+      background-color: #ffffff;
+      border: 1.5px solid #e09119;
+      border-radius: 10px;
+      padding: 26px 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .course-card h2 {
+      color: #3b1c0b;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .course-card p {
+      color: #4b5563;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .back-btn-container {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 40px auto 30px;
+      text-align: center;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background-color: #ffffff;
+      color: #e59a24;
+      border: 2px solid #e59a24;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #e59a24;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <a href="home.html" class="brand">
+      <div class="brand-logo">
+        <img src="logo.jpeg" alt="Al Mannan Islamic Academy Logo" />
+      </div>
+      <div>
+        <div class="brand-title">AL MANNAN</div>
+        <div class="brand-sub">ISLAMIC ACADEMY</div>
+      </div>
+    </a>
+
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="courses.html" class="active">Courses</a>
+      <a href="curriculum.html">Our Curriculum</a>
+      <a href="learning.html">Learning System</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Warm Brown Banner -->
+  <section class="page-banner">
+    <h1>AVAILABLE COURSES</h1>
+    <p>Al-Mannan Islamic Academy ke mukhtalif courses</p>
+  </section>
+
+  <!-- Cream Container with White Boxes -->
+  <main class="outer-wrapper">
+    <div class="light-container">
+      <div class="courses-grid">
+
+        <div class="course-card">
+          <h2>Alimiyat</h2>
+          <p>Deeni uloom ki munazzam aur gehri taleem, jisme bunyadi aur aala Islami kitabon ki tadrees shamil hai.</p>
+        </div>
+
+        <div class="course-card">
+          <h2>Tajweed</h2>
+          <p>Sahih makharij aur tajweed ke qawaid ke saath Qur'an-e-Majeed ko durust talaffuz se padhne ki training.</p>
+        </div>
+
+        <div class="course-card">
+          <h2>Tafseerul Quran</h2>
+          <p>Qur'an-e-Majeed ke ma'ani, mafhoom aur tafseer ko asaan aur munazzam andaaz mein samajhne ka course.</p>
+        </div>
+
+        <div class="course-card">
+          <h2>Hifz Course</h2>
+          <p>Munazzam nigrani, sabaq aur daily revision ke saath Qur'an hifz karne ki mukammal sahulat.</p>
+        </div>
+
+        <div class="course-card">
+          <h2>Arabic Grammar</h2>
+          <p>Arbi zaban ke qawaid (Nahw aur Sarf) ko bunyaad se samajhne aur mashq karne ka structured course.</p>
+        </div>
+
+        <div class="course-card">
+          <h2>Lisanul Quran</h2>
+          <p>Qur'ani Arbi ko barah-e-raast samajhne aur fahm-e-Qur'an behtar banane ke liye khaas course.</p>
+        </div>
+
+        <div class="back-btn-container">
+          <a href="home.html" class="back-btn">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
